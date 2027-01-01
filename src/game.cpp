@@ -3,15 +3,21 @@
 
 static BikeState bike;
 static float air_time=0.0f;
+static float lateral=0.0f;
+static const float obstacles[]={245.0f,498.0f,765.0f,1018.0f};
 
 void game_init(){
  bike.speed=0.0f;
  bike.distance=0.0f;
  bike.steering=0.0f;
  bike.elapsed=0.0f;
+ bike.crash_timer=0.0f;
+ bike.crash_count=0;
  bike.airborne=false;
+ bike.crashed=false;
  bike.finished=false;
  air_time=0.0f;
+ lateral=0.0f;
  rider_anim_init();
  rider_anim_update(0.0f,0.0f,false,bike.rider);
 }
@@ -20,11 +26,23 @@ void game_update(float dt,float steer,bool accelerate,bool brake,bool jump,GTsMo
  if(dt<0.0f)dt=0.0f;
  if(dt>0.05f)dt=0.05f;
  if(bike.finished)return;
-
  bike.elapsed+=dt;
  bike.steering=steer;
  if(bike.steering<-1.0f)bike.steering=-1.0f;
  if(bike.steering>1.0f)bike.steering=1.0f;
+
+ if(bike.crashed){
+  bike.crash_timer-=dt;
+  bike.speed*=0.90f;
+  bike.airborne=false;
+  if(bike.crash_timer<=0.0f){
+   bike.crashed=false;
+   bike.crash_timer=0.0f;
+   bike.speed=0.0f;
+  }
+  rider_anim_update(dt,0.0f,true,bike.rider);
+  return;
+ }
 
  if(accelerate)bike.speed+=10.0f*dt;
  if(brake)bike.speed-=19.0f*dt;
@@ -41,13 +59,26 @@ void game_update(float dt,float steer,bool accelerate,bool brake,bool jump,GTsMo
   if(air_time>0.72f){bike.airborne=false;air_time=0.0f;}
  }
 
- float speed_factor=bike.speed*dt;
- bike.distance+=speed_factor;
- // Arcade handling: steering slightly scrubs speed at high lean.
+ lateral+=steer*dt*1.65f;
+ if(lateral<-1.0f)lateral=-1.0f;
+ if(lateral>1.0f)lateral=1.0f;
+ float previous=bike.distance;
+ bike.distance+=bike.speed*dt;
  bike.speed-=fabsf(steer)*bike.speed*0.035f*dt;
  if(bike.speed<0.0f)bike.speed=0.0f;
 
- // Race modes finish at the end of the downhill course. Free Ride is endless.
+ // Obstacles are placed on the middle line. Steering left or right avoids them.
+ if(!bike.airborne){
+  for(unsigned int i=0;i<sizeof(obstacles)/sizeof(obstacles[0]);i++){
+   if(previous<obstacles[i] && bike.distance>=obstacles[i] && fabsf(lateral)<0.34f && bike.speed>9.0f){
+    bike.crashed=true;
+    bike.crash_timer=2.25f;
+    bike.crash_count++;
+    bike.speed=0.0f;
+    break;
+   }
+  }
+ }
  if(mode!=MODE_FREE_RIDE&&bike.distance>=1200.0f){
   bike.distance=1200.0f;
   bike.finished=true;
