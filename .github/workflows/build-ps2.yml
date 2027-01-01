@@ -45,6 +45,21 @@ jobs:
           file build/GTs.elf
           readelf -h build/GTs.elf
 
+      - name: Generate GTs data assets
+        run: |
+          set -euo pipefail
+          python3 tools/generate_assets.py
+          test -s build/GTs-PS2-Data.zip
+          ls -lh build/GTs-PS2-Data.zip
+
+      - name: Upload GTs data pack
+        uses: actions/upload-artifact@v4
+        with:
+          name: GTs-PS2-Data
+          path: build/GTs-PS2-Data.zip
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Upload GTs.elf
         uses: actions/upload-artifact@v4
         with:
