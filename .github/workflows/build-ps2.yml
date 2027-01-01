@@ -48,6 +48,7 @@ jobs:
       - name: Generate GTs data assets
         run: |
           set -euo pipefail
+          python3 -m pip install --disable-pip-version-check Pillow
           python3 tools/generate_assets.py
           test -s build/GTs-PS2-Data.zip
           ls -lh build/GTs-PS2-Data.zip
