@@ -1,0 +1,54 @@
+name: Build GTs PS2 ELF
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-ps2:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout GTs
+        uses: actions/checkout@v4
+
+      - name: Install PS2DEV / PS2SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PS2DEV="$RUNNER_TEMP/ps2dev"
+          mkdir -p "$PS2DEV"
+          curl -fL --retry 3 \
+            https://github.com/ps2dev/ps2dev/releases/download/latest/ps2dev-ubuntu-latest.tar.gz \
+            -o "$RUNNER_TEMP/ps2dev-latest.tar.gz"
+          tar -xf "$RUNNER_TEMP/ps2dev-latest.tar.gz" --strip-components 1 -C "$PS2DEV"
+          echo "PS2DEV=$PS2DEV" >> "$GITHUB_ENV"
+          echo "PS2SDK=$PS2DEV/ps2sdk" >> "$GITHUB_ENV"
+          echo "GSKIT=$PS2DEV/gsKit" >> "$GITHUB_ENV"
+          echo "$PS2DEV/bin" >> "$GITHUB_PATH"
+          echo "$PS2DEV/ee/bin" >> "$GITHUB_PATH"
+          echo "$PS2DEV/iop/bin" >> "$GITHUB_PATH"
+          echo "$PS2DEV/dvp/bin" >> "$GITHUB_PATH"
+          echo "$PS2DEV/ps2sdk/bin" >> "$GITHUB_PATH"
+
+      - name: Build GTs.elf
+        run: |
+          set -euo pipefail
+          test -f "$PS2SDK/samples/Makefile.pref"
+          test -f "$PS2DEV/gsKit/include/gsKit.h"
+          make clean
+          make
+          test -s build/GTs.elf
+          file build/GTs.elf
+          readelf -h build/GTs.elf
+
+      - name: Upload GTs.elf
+        uses: actions/upload-artifact@v4
+        with:
+          name: GTs-PS2-ELF
+          path: build/GTs.elf
+          if-no-files-found: error
+          retention-days: 30
