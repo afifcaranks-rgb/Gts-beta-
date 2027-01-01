@@ -1,0 +1,16 @@
+newmtl jersey
+Kd 0.08 0.22 0.72
+newmtl skin
+Kd 0.72 0.48 0.34
+newmtl helmet
+Kd 0.92 0.12 0.06
+newmtl helmet_trim
+Kd 0.08 0.08 0.09
+newmtl arm_guard
+Kd 0.12 0.13 0.15
+newmtl gloves
+Kd 0.04 0.04 0.04
+newmtl pants
+Kd 0.12 0.14 0.18
+newmtl boots
+Kd 0.03 0.03 0.035
