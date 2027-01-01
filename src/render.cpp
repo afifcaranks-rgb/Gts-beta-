@@ -78,7 +78,7 @@ void render_menu(GSGLOBAL* gs,int selected,float elapsed){
  rect(gs,w*.07f,h*.06f,w*.93f,h*.34f,rgba(7,17,23));
  label(gs,"GTS",w*.12f,h*.10f,6,rgba(244,247,242));
  label(gs,"DOWNHILL",w*.12f,h*.24f,2,rgba(220,225,219));
- const char* names[5]={"DOWNHILL RACE","FREE RIDE","TIME TRIAL","SETTINGS","EXIT"};
+ const char* names[6]={"DOWNHILL RACE","FREE RIDE","TIME TRIAL","SETTINGS","TUTORIAL","EXIT"};
  for(int i=0;i<5;i++){
   float y=h*.43f+i*h*.095f;
   if(i==selected)rect(gs,w*.10f,y-4,w*.68f,y+27,rgba(186,52,34));
