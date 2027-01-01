@@ -7,7 +7,10 @@ struct BikeState {
  float distance;
  float steering;
  float elapsed;
+ float crash_timer;
+ int crash_count;
  bool airborne;
+ bool crashed;
  bool finished;
  RiderPose rider;
 };
