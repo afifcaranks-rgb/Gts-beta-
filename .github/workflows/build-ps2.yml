@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-ps2:
@@ -66,13 +66,13 @@ jobs:
           VER = 1.00
           VMODE = NTSC
           EOF
-          xorriso -as mkisofs -quiet -iso-level 2 -V GTsPS2 -sysid PLAYSTATION -publisher "GTs Project" -o build/GTs-Alpha-0.1.0.iso build/iso_root
-          test -s build/GTs-Alpha-0.1.0.iso
-          ls -lh build/GTs-Alpha-0.1.0.iso
-          file build/GTs-Alpha-0.1.0.iso
+          xorriso -as mkisofs -quiet -iso-level 2 -V GTsPS2 -sysid PLAYSTATION -publisher "GTs Project" -o build/GTs-Alpha-0.1.1.iso build/iso_root
+          test -s build/GTs-Alpha-0.1.1.iso
+          ls -lh build/GTs-Alpha-0.1.1.iso
+          file build/GTs-Alpha-0.1.1.iso
           mkdir -p build/iso_check
-          xorriso -osirrox on -indev build/GTs-Alpha-0.1.0.iso -extract /SYSTEM.CNF build/iso_check/SYSTEM.CNF
-          xorriso -osirrox on -indev build/GTs-Alpha-0.1.0.iso -extract /GTs.ELF build/iso_check/GTs.ELF
+          xorriso -osirrox on -indev build/GTs-Alpha-0.1.1.iso -extract /SYSTEM.CNF build/iso_check/SYSTEM.CNF
+          xorriso -osirrox on -indev build/GTs-Alpha-0.1.1.iso -extract /GTs.ELF build/iso_check/GTs.ELF
           grep -Fq 'BOOT2 = cdrom0:\\GTs.ELF;1' build/iso_check/SYSTEM.CNF
           test -s build/iso_check/GTs.ELF
           cmp build/GTs.elf build/iso_check/GTs.ELF
@@ -82,7 +82,22 @@ jobs:
       - name: Upload only the complete GTs ISO
         uses: actions/upload-artifact@v4
         with:
-          name: GTs-Alpha-0.1.0-ISO
-          path: build/GTs-Alpha-0.1.0.iso
+          name: GTs-Alpha-0.1.1-ISO
+          path: build/GTs-Alpha-0.1.1.iso
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish GTs Alpha 0.1.1 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view v0.1.1 >/dev/null 2>&1; then
+            gh release upload v0.1.1 build/GTs-Alpha-0.1.1.iso --clobber
+          else
+            gh release create v0.1.1 build/GTs-Alpha-0.1.1.iso \
+              --title "GTs Alpha 0.1.1" \
+              --notes "Experimental PS2 build. Includes the ELF and DATA inside one ISO. NetherSX2 compatibility still requires device testing." \
+              --prerelease \
+              --target "$GITHUB_SHA"
+          fi
