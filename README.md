@@ -66,6 +66,6 @@ The sound toggle is currently a settings placeholder. Actual SPU2 sound playback
 - Eight generated 1024x1024 material textures for dirt, rock, bark, foliage, metal, fabric, mud and tire rubber.
 - Original OBJ/MTL bicycle and rider mesh source files generated for the data pack.
 - Original synthesized WAV effects for engine, jump, crash, pickup and checkpoint.
-- GitHub Actions now uploads two artifacts: `GTs-PS2-ELF` and `GTs-PS2-Data`.
+- GitHub Actions now uploads two artifacts: `GTs-PS2-ELF` and `GTs-PS2-Data`. The expanded data archive targets roughly 0.8-1.0 GB uncompressed texture content; actual ZIP size depends on generated texture compression.
 
 **Important technical status:** the data pack is a separate asset archive, not a bootable ISO. The current PS2 renderer still uses GSKit primitive drawing; loading the packaged OBJ/PPM/WAV assets into the live renderer and SPU2 audio system is a separate integration step. The Sound setting is therefore still a placeholder.
