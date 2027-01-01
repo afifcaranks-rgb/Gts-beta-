@@ -56,3 +56,16 @@ This is an expanded playable prototype, not a finished commercial-quality game y
 ### Audio status
 
 The sound toggle is currently a settings placeholder. Actual SPU2 sound playback and bundled IOP audio-driver loading are not connected yet, so this build does not claim to have audible effects. Engine, tire, jump, and crash sounds remain to be integrated and tested in PCSX2 or on hardware.
+
+
+## Expanded content and gameplay systems
+
+- Five collectible boost pickups along the course.
+- Boost meter that fills when a pickup is collected; Circle can spend stored boost.
+- Four checkpoint markers tracked during a run.
+- Eight generated 1024x1024 material textures for dirt, rock, bark, foliage, metal, fabric, mud and tire rubber.
+- Original OBJ/MTL bicycle and rider mesh source files generated for the data pack.
+- Original synthesized WAV effects for engine, jump, crash, pickup and checkpoint.
+- GitHub Actions now uploads two artifacts: `GTs-PS2-ELF` and `GTs-PS2-Data`.
+
+**Important technical status:** the data pack is a separate asset archive, not a bootable ISO. The current PS2 renderer still uses GSKit primitive drawing; loading the packaged OBJ/PPM/WAV assets into the live renderer and SPU2 audio system is a separate integration step. The Sound setting is therefore still a placeholder.
