@@ -43,3 +43,16 @@ This is an expanded playable prototype, not a finished commercial-quality game y
 - `assets/images/`: README promotional artwork
 - `assets/maps/`: track concept files
 - `.github/workflows/`: automated PS2SDK build
+
+
+## New arcade update
+
+- Added a short loading screen before entering a ride.
+- Added four Settings entries: graphics quality, camera shake, HUD, and a sound toggle.
+- Added four track obstacles. Riders who stay near the center line at the obstacle can crash.
+- Added a short wipeout state, fallen-rider pose, and automatic recovery.
+- Corrected the control mapping so Cross accelerates and Square brakes.
+
+### Audio status
+
+The sound toggle is currently a settings placeholder. Actual SPU2 sound playback and bundled IOP audio-driver loading are not connected yet, so this build does not claim to have audible effects. Engine, tire, jump, and crash sounds remain to be integrated and tested in PCSX2 or on hardware.
