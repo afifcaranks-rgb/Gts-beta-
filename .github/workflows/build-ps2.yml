@@ -74,7 +74,7 @@ jobs:
           mkdir -p build/iso_check
           xorriso -osirrox on -indev build/GTs-PS2.iso -extract /SYSTEM.CNF build/iso_check/SYSTEM.CNF
           xorriso -osirrox on -indev build/GTs-PS2.iso -extract /GTs.ELF build/iso_check/GTs.ELF
-          grep -Fq 'BOOT2 = cdrom0:\\GTs.ELF;1' build/iso_check/SYSTEM.CNF
+          grep -Fq 'BOOT2 = cdrom0:\GTs.ELF;1' build/iso_check/SYSTEM.CNF
           test -s build/iso_check/GTs.ELF
           cmp build/GTs.elf build/iso_check/GTs.ELF
           echo "PS2 ISO validation passed: SYSTEM.CNF and GTs.ELF are readable from the disc image."
