@@ -63,7 +63,7 @@ jobs:
           cp build/GTs.elf build/iso_root/GTs.ELF
           unzip -q build/GTs-PS2-Data.zip -d build/iso_root/DATA
           cat > build/iso_root/SYSTEM.CNF <<'EOF'
-          BOOT2 = cdrom0:\\GTs.ELF;1
+          BOOT2 = cdrom0:\GTs.ELF;1
           VER = 1.00
           VMODE = NTSC
           EOF
