@@ -69,3 +69,13 @@ The sound toggle is currently a settings placeholder. Actual SPU2 sound playback
 - GitHub Actions now uploads two artifacts: `GTs-PS2-ELF` and `GTs-PS2-Data`. The expanded data archive targets roughly 0.8-1.0 GB uncompressed texture content; actual ZIP size depends on generated texture compression.
 
 **Important technical status:** the data pack is a separate asset archive, not a bootable ISO. The current PS2 renderer still uses GSKit primitive drawing; loading the packaged OBJ/PPM/WAV assets into the live renderer and SPU2 audio system is a separate integration step. The Sound setting is therefore still a placeholder.
+
+## Bootable PS2 ISO packaging
+
+The GitHub Actions workflow now assembles a PlayStation 2 ISO image:
+- `SYSTEM.CNF` points to `cdrom0:\\GTs.ELF;1`.
+- `GTs.ELF` is placed at the disc root.
+- The generated data pack is unpacked under `DATA/` with textures, models, course definitions and audio.
+- The workflow uploads `GTs-PS2-ISO` as a separate artifact.
+
+The ISO is a bootable packaging target, but this does not mean every asset is already rendered or played by the current game runtime. OBJ/PPM/WAV loading and course streaming still need to be integrated and tested. The ISO size is determined by the actual generated content and is not artificially padded to 1 GB.
