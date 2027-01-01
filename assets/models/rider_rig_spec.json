@@ -1,0 +1,17 @@
+{
+  "asset": "GTs_Rider",
+  "coordinate_system": {"up": "Z", "forward": "+Y", "units": "metres"},
+  "skeleton": [
+    "root", "pelvis", "spine", "chest", "neck", "head",
+    "upper_arm.L", "forearm.L", "hand.L",
+    "upper_arm.R", "forearm.R", "hand.R",
+    "thigh.L", "shin.L", "foot.L",
+    "thigh.R", "shin.R", "foot.R"
+  ],
+  "clips": [
+    {"name": "GTs_Ride_Crouch", "frames": [1, 24], "loop": true, "purpose": "low downhill riding posture and subtle upper body movement"},
+    {"name": "GTs_Pedal_Cycle", "frames": [1, 25], "loop": true, "purpose": "alternating left/right pedal cycle"},
+    {"name": "GTs_Brake_Lean", "frames": [1, 8], "loop": false, "purpose": "shift hips and torso back under braking"}
+  ],
+  "pipeline": "Run build_rider_rig.py with Blender in background mode. Export FBX is placed in assets/models/export. The PS2 game still needs an FBX/mesh conversion step to its runtime vertex and animation format."
+}
