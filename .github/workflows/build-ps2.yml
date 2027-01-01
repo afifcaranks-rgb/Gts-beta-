@@ -53,6 +53,33 @@ jobs:
           test -s build/GTs-PS2-Data.zip
           ls -lh build/GTs-PS2-Data.zip
 
+      - name: Assemble bootable GTs PS2 ISO
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y xorriso
+          mkdir -p build/iso_root/DATA
+          cp build/GTs.elf build/iso_root/GTs.ELF
+          unzip -q build/GTs-PS2-Data.zip -d build/iso_root/DATA
+          cat > build/iso_root/SYSTEM.CNF <<'EOF'
+          BOOT2 = cdrom0:\\GTs.ELF;1
+          VER = 1.00
+          VMODE = NTSC
+          EOF
+          xorriso -as mkisofs -quiet -iso-level 2 -V GTsPS2 -sysid PLAYSTATION -publisher "GTs Project" -o build/GTs-PS2.iso build/iso_root
+          test -s build/GTs-PS2.iso
+          ls -lh build/GTs-PS2.iso
+          file build/GTs-PS2.iso
+
+      - name: Upload bootable GTs PS2 ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: GTs-PS2-ISO
+          path: build/GTs-PS2.iso
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Upload GTs data pack
         uses: actions/upload-artifact@v4
         with:
