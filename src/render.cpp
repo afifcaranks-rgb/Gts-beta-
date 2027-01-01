@@ -166,6 +166,9 @@ void render_frame(GSGLOBAL* gs,const BikeState& bike,float elapsed,GTsMode mode,
   rect(gs,w-148,12,w-12,27,rgba(12,20,20));
   rect(gs,w-146,14,w-146+132*clampf(bike.distance/1200.0f,0,1),25,rgba(75,165,100));
   label(gs,mode==MODE_DOWNHILL_RACE?"DOWNHILL RACE":(mode==MODE_FREE_RIDE?"FREE RIDE":"TIME TRIAL"),16,34,1,rgba(255,255,245));
+  label(gs,"PICKUPS",16,46,1,rgba(255,220,130));
+  rect(gs,16,58,106,65,rgba(12,20,20));
+  rect(gs,18,60,18+86*clampf(bike.boost,0,1),63,rgba(45,170,205));
  }
  if(bike.crashed){
   rect(gs,w*.24f,h*.32f,w*.76f,h*.62f,rgba(8,18,20));
