@@ -1,5 +1,5 @@
 EE_BIN = build/GTs.elf
-EE_OBJS = src/main.o src/game.o src/render.o
+EE_OBJS = src/main.o src/game.o src/animation.o src/render.o
 
 EE_INCS += -Iinclude -I$(PS2DEV)/gsKit/include
 EE_CXXFLAGS += -fno-exceptions -fno-rtti
