@@ -1,0 +1,9 @@
+# segment,distance_m,width_m,grade_percent,feature
+0,0,7.0,-4,start_gate
+1,18,6.0,-8,wide_dirt
+2,34,5.0,-12,banked_left
+3,52,4.5,-6,rock_garden
+4,68,5.5,-10,wood_bridge
+5,86,4.5,-14,banked_right
+6,104,6.0,-5,finish_approach
+7,120,8.0,0,finish_gate
