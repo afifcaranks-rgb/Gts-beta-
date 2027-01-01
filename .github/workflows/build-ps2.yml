@@ -51,9 +51,8 @@ jobs:
           python3 -m pip install --disable-pip-version-check Pillow
           python3 tools/generate_assets.py
           test -s build/GTs-PS2-Data.zip
-          ls -lh build/GTs-PS2-Data.zip
 
-      - name: Assemble bootable GTs PS2 ISO
+      - name: Assemble single-file GTs PS2 ISO
         shell: bash
         run: |
           set -euo pipefail
@@ -67,43 +66,23 @@ jobs:
           VER = 1.00
           VMODE = NTSC
           EOF
-          xorriso -as mkisofs -quiet -iso-level 2 -V GTsPS2 -sysid PLAYSTATION -publisher "GTs Project" -o build/GTs-PS2.iso build/iso_root
-          test -s build/GTs-PS2.iso
-          ls -lh build/GTs-PS2.iso
-          file build/GTs-PS2.iso
+          xorriso -as mkisofs -quiet -iso-level 2 -V GTsPS2 -sysid PLAYSTATION -publisher "GTs Project" -o build/GTs-Alpha-0.1.0.iso build/iso_root
+          test -s build/GTs-Alpha-0.1.0.iso
+          ls -lh build/GTs-Alpha-0.1.0.iso
+          file build/GTs-Alpha-0.1.0.iso
           mkdir -p build/iso_check
-          xorriso -osirrox on -indev build/GTs-PS2.iso -extract /SYSTEM.CNF build/iso_check/SYSTEM.CNF
-          xorriso -osirrox on -indev build/GTs-PS2.iso -extract /GTs.ELF build/iso_check/GTs.ELF
+          xorriso -osirrox on -indev build/GTs-Alpha-0.1.0.iso -extract /SYSTEM.CNF build/iso_check/SYSTEM.CNF
+          xorriso -osirrox on -indev build/GTs-Alpha-0.1.0.iso -extract /GTs.ELF build/iso_check/GTs.ELF
           grep -Fq 'BOOT2 = cdrom0:\\GTs.ELF;1' build/iso_check/SYSTEM.CNF
           test -s build/iso_check/GTs.ELF
           cmp build/GTs.elf build/iso_check/GTs.ELF
-          echo "PS2 ISO validation passed: SYSTEM.CNF and GTs.ELF are readable from the disc image."
+          test -d build/iso_root/DATA
+          echo "Single ISO validation passed; DATA and GTs.ELF are inside the ISO."
 
-      - name: Create one complete Alpha package
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p build/GTs-Alpha-0.1.0
-          cp build/GTs-PS2.iso build/GTs-Alpha-0.1.0/GTs-Alpha-0.1.0.iso
-          cp build/GTs-PS2-Data.zip build/GTs-Alpha-0.1.0/GTs-PS2-Data.zip
-          cp build/GTs.elf build/GTs-Alpha-0.1.0/GTs.ELF
-          cat > build/GTs-Alpha-0.1.0/README.txt <<'EOF'
-          GTs PS2 - Alpha 0.1.0
-
-          Main game image: GTs-Alpha-0.1.0.iso
-          The ISO already contains the generated DATA directory and GTs.ELF.
-          GTs-PS2-Data.zip and GTs.ELF are also included separately for inspection.
-          This is an experimental build and has not been verified on NetherSX2.
-          EOF
-          cd build
-          zip -qr GTs-Alpha-0.1.0-Full.zip GTs-Alpha-0.1.0
-          test -s GTs-Alpha-0.1.0-Full.zip
-          ls -lh GTs-Alpha-0.1.0-Full.zip
-
-      - name: Upload complete GTs Alpha package
+      - name: Upload only the complete GTs ISO
         uses: actions/upload-artifact@v4
         with:
-          name: GTs-Alpha-0.1.0-Full
-          path: build/GTs-Alpha-0.1.0-Full.zip
+          name: GTs-Alpha-0.1.0-ISO
+          path: build/GTs-Alpha-0.1.0.iso
           if-no-files-found: error
           retention-days: 30
