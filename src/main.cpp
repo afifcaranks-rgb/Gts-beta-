@@ -90,6 +90,9 @@ int main(int, char**) {
         else if(playing) render_frame(gs,game_state(),elapsed,mode,quality,camera_shake,show_hud);
         else if(settings_screen) render_settings(gs,setting_selected,quality,camera_shake,show_hud,sound_enabled,elapsed);
         else render_menu(gs,selected,elapsed);
+
+        // GSKit batches primitives. Execute the draw queue before swapping buffers.
+        gsKit_queue_exec(gs);
         gsKit_sync_flip(gs);
     }
     return 0;
