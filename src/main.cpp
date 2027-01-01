@@ -24,6 +24,7 @@ int main(int, char**) {
     int setting_selected=0;
     bool playing=false;
     bool settings_screen=false;
+    bool tutorial_screen=false;
     bool loading=false;
     float loading_time=0.0f;
     GTsMode mode=MODE_DOWNHILL_RACE;
@@ -48,6 +49,8 @@ int main(int, char**) {
                 loading=false;
                 playing=true;
             }
+        } else if(tutorial_screen) {
+            if(just_pressed & (PAD_START|PAD_CROSS|PAD_CIRCLE)) tutorial_screen=false;
         } else if(settings_screen) {
             if(just_pressed & PAD_UP) setting_selected=(setting_selected+3)%4;
             if(just_pressed & PAD_DOWN) setting_selected=(setting_selected+1)%4;
@@ -62,8 +65,8 @@ int main(int, char**) {
             }
             if(just_pressed & PAD_START) settings_screen=false;
         } else if(!playing) {
-            if(just_pressed & PAD_UP) selected=(selected+4)%5;
-            if(just_pressed & PAD_DOWN) selected=(selected+1)%5;
+            if(just_pressed & PAD_UP) selected=(selected+5)%6;
+            if(just_pressed & PAD_DOWN) selected=(selected+1)%6;
             if(just_pressed & PAD_CROSS) {
                 if(selected<3) {
                     mode=(GTsMode)selected;
@@ -72,6 +75,8 @@ int main(int, char**) {
                     loading_time=0.0f;
                 } else if(selected==3) {
                     settings_screen=true;
+                } else if(selected==4) {
+                    tutorial_screen=true;
                 } else {
                     break;
                 }
@@ -89,6 +94,7 @@ int main(int, char**) {
         if(loading) render_loading(gs,loading_time/1.8f,elapsed);
         else if(playing) render_frame(gs,game_state(),elapsed,mode,quality,camera_shake,show_hud);
         else if(settings_screen) render_settings(gs,setting_selected,quality,camera_shake,show_hud,sound_enabled,elapsed);
+        else if(tutorial_screen) render_tutorial(gs,elapsed);
         else render_menu(gs,selected,elapsed);
 
         // GSKit batches primitives. Execute the draw queue before swapping buffers.
