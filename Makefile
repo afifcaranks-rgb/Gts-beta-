@@ -1,22 +1,23 @@
 EE_BIN = build/GTs.elf
 EE_OBJS = src/main.o src/game.o
-EE_INCS = -Iinclude
-EE_CXXFLAGS = -O2 -G0 -Wall -Wextra -fno-exceptions -fno-rtti $(EE_INCS)
-EE_LIBS = -lpad -lgskit -ldmakit -lpacket -ldraw -lgraph -lmath3d -lc
+
+EE_INCS += -Iinclude -I$(PS2DEV)/gsKit/include
+EE_CXXFLAGS += -fno-exceptions -fno-rtti
+EE_LDFLAGS += -L$(PS2DEV)/gsKit/lib
+EE_LIBS += -lpad -lgskit -ldmakit -lpacket -ldraw -lgraph -lmath3d
 
 all: $(EE_BIN)
 
+$(EE_BIN): | build
+
 build:
 	mkdir -p build
-
-$(EE_BIN): build $(EE_OBJS)
-	$(EE_CXX) $(EE_LDFLAGS) -o $@ $(EE_OBJS) $(EE_LIBS)
-
-src/%.o: src/%.cpp
-	$(EE_CXX) $(EE_CXXFLAGS) -c $< -o $@
 
 clean:
 	rm -f src/*.o
 	rm -f $(EE_BIN)
 
 .PHONY: all clean
+
+include $(PS2SDK)/samples/Makefile.pref
+include $(PS2SDK)/samples/Makefile.eeglobal
