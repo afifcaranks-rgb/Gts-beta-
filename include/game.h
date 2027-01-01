@@ -9,6 +9,9 @@ struct BikeState {
  float elapsed;
  float crash_timer;
  int crash_count;
+ int collectibles;
+ int checkpoint;
+ float boost;
  bool airborne;
  bool crashed;
  bool finished;
