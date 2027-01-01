@@ -1,22 +1,26 @@
 # GTs (Beta)
 
-Is beta bro.
-
 GTs is an original downhill mountain-biking game prototype targeting PlayStation 2.
 
-## Prototype contents
+## Current prototype
 - C++ gameplay foundation with DualShock 2 input.
-- Bike handling prototype: steering, acceleration, braking, jump input, speed and distance.
-- Pine Ridge downhill track concept.
-- Original low-poly OBJ placeholders for bike and rider.
-- PS2SDK build starter.
+- Basic bike acceleration, braking, steering, jump state and distance.
+- Pine Ridge downhill track concept and original placeholder assets.
+- PS2SDK Makefile using the EE toolchain and gsKit.
 
-## Build requirements
-A Linux environment with PS2DEV/PS2SDK and gsKit installed.
+## Build on GitHub
+Every push to `main`, or a manual run of **Build GTs PS2 ELF**, starts GitHub Actions. The workflow downloads the official prebuilt PS2DEV toolchain (including PS2SDK and gsKit) into the temporary runner workspace, compiles the project, and uploads `build/GTs.elf` as the artifact **GTs-PS2-ELF**.
+
+The SDK archive is fetched from the official [ps2dev/ps2dev releases](https://github.com/ps2dev/ps2dev/releases). It is intentionally not committed into this game repository: the toolchain is large and is downloaded for each clean build instead.
+
+## Local build
+Requires Linux with PS2DEV/PS2SDK and gsKit installed.
 
 ```sh
 export PS2DEV=/opt/ps2dev
-export PATH="$PS2DEV/bin:$PS2DEV/ee/bin:$PS2DEV/iop/bin:$PATH"
+export PS2SDK=$PS2DEV/ps2sdk
+export GSKIT=$PS2DEV/gsKit
+export PATH="$PS2DEV/bin:$PS2DEV/ee/bin:$PS2DEV/iop/bin:$PS2DEV/dvp/bin:$PS2SDK/bin:$PATH"
 make
 ```
 
@@ -29,10 +33,11 @@ Expected output: `build/GTs.elf`.
 - Circle: jump (prototype input)
 
 ## Status
-This is an early source prototype, not a finished game or ELF build. 3D rendering, track collision, animation playback, audio, menus and full gameplay are still being developed.
+The automated ELF build is now configured. The current executable is only an early technical prototype: 3D rendering, track collision, rider/bike animation, audio, menus and complete gameplay remain in development.
 
-## Structure
+## Main folders
 - `src/`: gameplay and PS2 entry point
 - `include/`: shared declarations
-- `assets/models/`: original model placeholders
+- `assets/models/`: model placeholders
 - `assets/maps/`: track concept files
+- `.github/workflows/`: automated PS2SDK download and build
