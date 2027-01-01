@@ -63,7 +63,7 @@ jobs:
           cp build/GTs.elf build/iso_root/GTs.ELF
           unzip -q build/GTs-PS2-Data.zip -d build/iso_root/DATA
           cat > build/iso_root/SYSTEM.CNF <<'EOF'
-          BOOT2 = cdrom0:\GTs.ELF;1
+          BOOT2 = cdrom0:\\GTs.ELF;1
           VER = 1.00
           VMODE = NTSC
           EOF
@@ -74,31 +74,36 @@ jobs:
           mkdir -p build/iso_check
           xorriso -osirrox on -indev build/GTs-PS2.iso -extract /SYSTEM.CNF build/iso_check/SYSTEM.CNF
           xorriso -osirrox on -indev build/GTs-PS2.iso -extract /GTs.ELF build/iso_check/GTs.ELF
-          grep -Fq 'BOOT2 = cdrom0:\GTs.ELF;1' build/iso_check/SYSTEM.CNF
+          grep -Fq 'BOOT2 = cdrom0:\\GTs.ELF;1' build/iso_check/SYSTEM.CNF
           test -s build/iso_check/GTs.ELF
           cmp build/GTs.elf build/iso_check/GTs.ELF
           echo "PS2 ISO validation passed: SYSTEM.CNF and GTs.ELF are readable from the disc image."
 
-      - name: Upload bootable GTs PS2 ISO
-        uses: actions/upload-artifact@v4
-        with:
-          name: GTs-PS2-ISO
-          path: build/GTs-PS2.iso
-          if-no-files-found: error
-          retention-days: 30
+      - name: Create one complete Alpha package
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/GTs-Alpha-0.1.0
+          cp build/GTs-PS2.iso build/GTs-Alpha-0.1.0/GTs-Alpha-0.1.0.iso
+          cp build/GTs-PS2-Data.zip build/GTs-Alpha-0.1.0/GTs-PS2-Data.zip
+          cp build/GTs.elf build/GTs-Alpha-0.1.0/GTs.ELF
+          cat > build/GTs-Alpha-0.1.0/README.txt <<'EOF'
+          GTs PS2 - Alpha 0.1.0
 
-      - name: Upload GTs data pack
-        uses: actions/upload-artifact@v4
-        with:
-          name: GTs-PS2-Data
-          path: build/GTs-PS2-Data.zip
-          if-no-files-found: error
-          retention-days: 30
+          Main game image: GTs-Alpha-0.1.0.iso
+          The ISO already contains the generated DATA directory and GTs.ELF.
+          GTs-PS2-Data.zip and GTs.ELF are also included separately for inspection.
+          This is an experimental build and has not been verified on NetherSX2.
+          EOF
+          cd build
+          zip -qr GTs-Alpha-0.1.0-Full.zip GTs-Alpha-0.1.0
+          test -s GTs-Alpha-0.1.0-Full.zip
+          ls -lh GTs-Alpha-0.1.0-Full.zip
 
-      - name: Upload GTs.elf
+      - name: Upload complete GTs Alpha package
         uses: actions/upload-artifact@v4
         with:
-          name: GTs-PS2-ELF
-          path: build/GTs.elf
+          name: GTs-Alpha-0.1.0-Full
+          path: build/GTs-Alpha-0.1.0-Full.zip
           if-no-files-found: error
           retention-days: 30
