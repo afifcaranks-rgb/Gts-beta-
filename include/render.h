@@ -3,4 +3,5 @@
 #include "game.h"
 void render_init(GSGLOBAL* gs);
 void render_menu(GSGLOBAL* gs,int selected,float elapsed);
-void render_frame(GSGLOBAL* gs,const BikeState& bike,float elapsed,GTsMode mode);
+void render_settings(GSGLOBAL* gs,int selected,GTsQuality quality,bool camera_shake,bool show_hud,float elapsed);
+void render_frame(GSGLOBAL* gs,const BikeState& bike,float elapsed,GTsMode mode,GTsQuality quality,bool camera_shake,bool show_hud);
