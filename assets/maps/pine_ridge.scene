@@ -1,0 +1,6 @@
+GTs Pine Ridge Downhill Scene
+Length: 120 metres (prototype scale)
+Environment: forested mountain trail, pine trees, rocks, dirt path and a short wooden bridge.
+Camera: third-person chase camera, slightly above and behind rider.
+Visual target: semi-realistic PS2-era low-poly art, fogged distant tree line, muted forest colors.
+Gameplay status: scene design note only; runtime renderer and collision are not implemented yet.
