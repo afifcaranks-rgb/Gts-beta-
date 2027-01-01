@@ -61,6 +61,17 @@ static const char* quality_name(GTsQuality q){
 
 void render_init(GSGLOBAL*){}
 
+void render_loading(GSGLOBAL* gs,float progress,float elapsed){
+ float w=gs->Width,h=gs->Height;
+ mountain_bg(gs,w,h,elapsed,QUALITY_HIGH);
+ rect(gs,w*.10f,h*.18f,w*.90f,h*.78f,rgba(7,17,23));
+ label(gs,"GTS",w*.17f,h*.27f,6,rgba(245,246,238));
+ label(gs,"LOADING RACE",w*.17f,h*.47f,2,rgba(225,231,220));
+ rect(gs,w*.17f,h*.62f,w*.83f,h*.66f,rgba(55,65,62));
+ rect(gs,w*.18f,h*.63f,w*.18f+w*.64f*clampf(progress,0,1),h*.65f,rgba(205,76,43));
+ label(gs,"PREPARING TRACK",w*.17f,h*.71f,1,rgba(240,240,230));
+}
+
 void render_menu(GSGLOBAL* gs,int selected,float elapsed){
  float w=gs->Width,h=gs->Height;
  mountain_bg(gs,w,h,elapsed,QUALITY_HIGH);
@@ -77,21 +88,21 @@ void render_menu(GSGLOBAL* gs,int selected,float elapsed){
  label(gs,"UP DOWN SELECT",w*.10f,h*.91f,1,rgba(235,239,229));
 }
 
-void render_settings(GSGLOBAL* gs,int selected,GTsQuality quality,bool camera_shake,bool show_hud,float elapsed){
+void render_settings(GSGLOBAL* gs,int selected,GTsQuality quality,bool camera_shake,bool show_hud,bool sound_enabled,float elapsed){
  float w=gs->Width,h=gs->Height;
  mountain_bg(gs,w,h,elapsed,quality);
  rect(gs,w*.08f,h*.10f,w*.92f,h*.80f,rgba(7,17,23));
  label(gs,"SETTINGS",w*.14f,h*.17f,3,rgba(250,250,240));
- const char* names[3]={"GRAPHICS QUALITY","CAMERA SHAKE","HUD DISPLAY"};
- const char* values[3]={quality_name(quality),camera_shake?"ON":"OFF",show_hud?"ON":"OFF"};
- for(int i=0;i<3;i++){
-  float y=h*.38f+i*h*.14f;
+ const char* names[4]={"GRAPHICS QUALITY","CAMERA SHAKE","HUD DISPLAY","SOUND"};
+ const char* values[4]={quality_name(quality),camera_shake?"ON":"OFF",show_hud?"ON":"OFF",sound_enabled?"ON":"OFF"};
+ for(int i=0;i<4;i++){
+  float y=h*.34f+i*h*.115f;
   if(i==selected)rect(gs,w*.12f,y-7,w*.87f,y+34,rgba(186,52,34));
   label(gs,names[i],w*.16f,y,2,rgba(240,240,230));
   label(gs,values[i],w*.69f,y,2,rgba(255,220,140));
  }
- label(gs,"LEFT RIGHT CHANGE",w*.14f,h*.78f,1,rgba(235,239,229));
- label(gs,"START BACK",w*.14f,h*.84f,1,rgba(235,239,229));
+ label(gs,"LEFT RIGHT CHANGE",w*.14f,h*.80f,1,rgba(235,239,229));
+ label(gs,"START BACK",w*.14f,h*.86f,1,rgba(235,239,229));
 }
 
 void render_frame(GSGLOBAL* gs,const BikeState& bike,float elapsed,GTsMode mode,GTsQuality quality,bool camera_shake,bool show_hud){
@@ -125,19 +136,29 @@ void render_frame(GSGLOBAL* gs,const BikeState& bike,float elapsed,GTsMode mode,
  line(gs,rx,wy,bbx,bby,dark);line(gs,rx,wy,sx,sy,red);line(gs,sx,sy,hx,hy,red);line(gs,bbx,bby,hx,hy,red);line(gs,bbx,bby,sx,sy,red);
  line(gs,hx,hy,fx,wy,metal);line(gs,hx+r*.1f,hy-r*.12f,fx,wy,metal);line(gs,hx,hy,bx,yy,metal);line(gs,bx-r*.22f,yy,bx+r*.22f,yy,dark);
  line(gs,sx-r*.22f,sy-r*.08f,sx+r*.18f,sy-r*.08f,dark);line(gs,bbx,bby,bbx+r*.2f,bby+r*.22f,metal);
- float bob=2*sinf(elapsed*8)*(bike.speed>2?1:.2f),lean=bike.rider.spine*.18f;
- float hipx=sx+r*.25f,hipy=sy-r*.20f+bob,shx=hipx-r*.05f+lean,shy=hipy-r*.95f,headx=shx+r*.08f,heady=shy-r*.28f;
  u64 jersey=rgba(35,72,145),pants=rgba(30,35,42);
- line(gs,hipx,hipy,shx,shy,jersey);line(gs,shx,shy,headx,heady,jersey);
- rect(gs,headx-5,heady-6,headx+5,heady+5,rgba(225,177,132));
- line(gs,headx-6,heady-2,headx+6,heady-2,rgba(220,48,30));
- float elx=shx-r*.4f,ely=shy+r*.25f,erx=shx+r*.4f,ery=shy+r*.25f;
- line(gs,shx,shy,elx,ely,jersey);line(gs,elx,ely,bx-r*.12f,yy,jersey);
- line(gs,shx,shy,erx,ery,jersey);line(gs,erx,ery,bx+r*.12f,yy,jersey);
- float phase=bike.rider.time*8,klx=hipx-r*.18f,kry=hipy+r*.45f,krx=hipx+r*.18f;
- float flx=bbx+r*.28f*cosf(phase),fly=bby+r*.28f*sinf(phase),frx=bbx-r*.28f*cosf(phase),fry=bby-r*.28f*sinf(phase);
- line(gs,hipx,hipy,klx,kry,pants);line(gs,klx,kry,flx,fly,pants);
- line(gs,hipx,hipy,krx,kry,pants);line(gs,krx,kry,frx,fry,pants);
+ if(bike.crashed){
+  float fallx=cx+r*2.0f, fally=by-r*.25f;
+  line(gs,fallx-r*.85f,fally,fallx+r*.55f,fally+r*.08f,jersey);
+  line(gs,fallx-r*.35f,fally,fallx-r*.75f,fally-r*.42f,jersey);
+  line(gs,fallx+r*.10f,fally+r*.02f,fallx+r*.52f,fally+r*.38f,pants);
+  line(gs,fallx-r*.12f,fally+r*.02f,fallx-r*.52f,fally+r*.38f,pants);
+  rect(gs,fallx+r*.48f,fally-r*.16f,fallx+r*.78f,fally+r*.12f,rgba(225,177,132));
+  line(gs,fallx+r*.42f,fally-r*.12f,fallx+r*.82f,fally-r*.12f,rgba(220,48,30));
+ } else {
+  float bob=2*sinf(elapsed*8)*(bike.speed>2?1:.2f),lean=bike.rider.spine*.18f;
+  float hipx=sx+r*.25f,hipy=sy-r*.20f+bob,shx=hipx-r*.05f+lean,shy=hipy-r*.95f,headx=shx+r*.08f,heady=shy-r*.28f;
+  line(gs,hipx,hipy,shx,shy,jersey);line(gs,shx,shy,headx,heady,jersey);
+  rect(gs,headx-5,heady-6,headx+5,heady+5,rgba(225,177,132));
+  line(gs,headx-6,heady-2,headx+6,heady-2,rgba(220,48,30));
+  float elx=shx-r*.4f,ely=shy+r*.25f,erx=shx+r*.4f,ery=shy+r*.25f;
+  line(gs,shx,shy,elx,ely,jersey);line(gs,elx,ely,bx-r*.12f,yy,jersey);
+  line(gs,shx,shy,erx,ery,jersey);line(gs,erx,ery,bx+r*.12f,yy,jersey);
+  float phase=bike.rider.time*8,klx=hipx-r*.18f,kry=hipy+r*.45f,krx=hipx+r*.18f;
+  float flx=bbx+r*.28f*cosf(phase),fly=bby+r*.28f*sinf(phase),frx=bbx-r*.28f*cosf(phase),fry=bby-r*.28f*sinf(phase);
+  line(gs,hipx,hipy,klx,kry,pants);line(gs,klx,kry,flx,fly,pants);
+  line(gs,hipx,hipy,krx,kry,pants);line(gs,krx,kry,frx,fry,pants);
+ }
 
  if(show_hud){
   rect(gs,12,12,145,27,rgba(12,20,20));
@@ -145,6 +166,12 @@ void render_frame(GSGLOBAL* gs,const BikeState& bike,float elapsed,GTsMode mode,
   rect(gs,w-148,12,w-12,27,rgba(12,20,20));
   rect(gs,w-146,14,w-146+132*clampf(bike.distance/1200.0f,0,1),25,rgba(75,165,100));
   label(gs,mode==MODE_DOWNHILL_RACE?"DOWNHILL RACE":(mode==MODE_FREE_RIDE?"FREE RIDE":"TIME TRIAL"),16,34,1,rgba(255,255,245));
+ }
+ if(bike.crashed){
+  rect(gs,w*.24f,h*.32f,w*.76f,h*.62f,rgba(8,18,20));
+  label(gs,"WIPEOUT",w*.34f,h*.39f,3,rgba(255,190,105));
+  label(gs,"RIDER DOWN",w*.34f,h*.49f,1,rgba(245,245,235));
+  label(gs,"RECOVERING",w*.34f,h*.55f,1,rgba(245,245,235));
  }
  if(bike.finished){
   rect(gs,w*.24f,h*.34f,w*.76f,h*.61f,rgba(8,18,20));
