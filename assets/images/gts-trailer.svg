@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#182b49"/><stop offset="1" stop-color="#e2a66b"/></linearGradient>
+ <linearGradient id="trail" x2="0" y2="1"><stop stop-color="#c99a63"/><stop offset="1" stop-color="#503923"/></linearGradient>
+ <linearGradient id="bike" x2="1" y2="1"><stop stop-color="#ff4b32"/><stop offset="1" stop-color="#8d101d"/></linearGradient>
+</defs>
+<rect width="1200" height="675" fill="url(#sky)"/>
+<circle cx="180" cy="175" r="72" fill="#ffd18a" opacity=".9"/>
+<path d="M0 360 170 170 300 330 455 115 670 360 835 185 1040 355 1150 220 1200 290V675H0Z" fill="#43566a"/>
+<path d="m0 405 190-125 160 120 190-155 180 160 170-135 310 160v245H0Z" fill="#243e3b"/>
+<path d="M0 490Q240 420 420 490T800 485T1200 430V675H0Z" fill="#18352b"/>
+<path d="M0 575Q260 480 470 550T880 520T1200 500V675H0Z" fill="url(#trail)"/>
+<g fill="#10291f"><path d="m80 455 48-140 48 140h-28v48h-40v-48z"/><path d="m250 470 58-175 58 175h-34v58h-48v-58z"/><path d="m940 450 50-150 50 150h-30v52h-40v-52z"/><path d="m1080 465 48-145 48 145h-28v48h-40v-48z"/></g>
+<text x="58" y="112" font-family="Arial,sans-serif" font-size="94" font-weight="900" font-style="italic" fill="#f7f7f7" stroke="#111827" stroke-width="7" paint-order="stroke">GTs</text>
+<text x="68" y="166" font-family="Arial,sans-serif" font-size="37" font-weight="900" letter-spacing="9" fill="#ff4937">DOWNHILL</text>
+<text x="66" y="210" font-family="Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="5" fill="#fff">PLAYSTATION 2 • BETA PROJECT</text>
+<g stroke="#101820" stroke-width="9" fill="none">
+ <circle cx="730" cy="530" r="94"/><circle cx="1000" cy="530" r="94"/>
+ <path d="M730 530 825 400 910 530 730 530 850 530 1000 530 910 530 880 405 825 400"/>
+ <path d="m880 405 120 125m-125-135 25-12m-70 15 50-8"/>
+</g>
+<g stroke="#d8e3eb" stroke-width="3" opacity=".9"><path d="M730 436v188m-94-94h188m-160-66 132 132m0-132L664 596M1000 436v188m-94-94h188m-160-66 132 132m0-132L934 596"/></g>
+<path d="M805 387 870 300 945 330 910 405 850 420Z" fill="#e83c2e" stroke="#141b25" stroke-width="8"/>
+<path d="m858 300 45-70 76 23-35 77z" fill="#17263a" stroke="#0d1520" stroke-width="8"/>
+<circle cx="900" cy="215" r="34" fill="#101820"/><path d="m865 205 30-34 54 12-15 32z" fill="#e6eaf0" stroke="#101820" stroke-width="7"/>
+<path d="m860 245-55 95 55 55 70-85-20-65z" fill="#1767a5" stroke="#101820" stroke-width="9"/>
+<path d="m820 335-80 95 20 18 105-75m35-80 80 75 40 90" fill="none" stroke="#111820" stroke-width="22" stroke-linecap="round"/>
+<path d="m795 420-50 110m130-115 40 115" stroke="#111820" stroke-width="20" stroke-linecap="round"/>
+<path d="M650 625q170-55 320 5" fill="none" stroke="#e7c18a" stroke-width="9" opacity=".7"/>
+<text x="60" y="625" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#fff" letter-spacing="3">RIDE THE RIDGE. OWN THE DESCENT.</text>
+</svg>
