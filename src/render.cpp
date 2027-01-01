@@ -182,3 +182,17 @@ void render_frame(GSGLOBAL* gs,const BikeState& bike,float elapsed,GTsMode mode,
   label(gs,"CROSS MENU",w*.34f,h*.52f,1,rgba(245,245,235));
  }
 }
+
+void render_tutorial(GSGLOBAL* gs,float elapsed){
+ float w=gs->Width,h=gs->Height;
+ mountain_bg(gs,w,h,elapsed,QUALITY_MEDIUM);
+ rect(gs,w*.07f,h*.07f,w*.93f,h*.88f,rgba(7,17,23));
+ label(gs,"HOW TO PLAY",w*.13f,h*.12f,3,rgba(250,250,240));
+ label(gs,"LEFT STICK STEER",w*.13f,h*.28f,2,rgba(245,245,235));
+ label(gs,"CROSS ACCELERATE",w*.13f,h*.39f,2,rgba(245,245,235));
+ label(gs,"SQUARE BRAKE",w*.13f,h*.50f,2,rgba(245,245,235));
+ label(gs,"CIRCLE JUMP",w*.13f,h*.61f,2,rgba(245,245,235));
+ label(gs,"AVOID ROCKS AND TREES",w*.13f,h*.72f,1,rgba(255,211,130));
+ label(gs,"COLLECT BOOST PICKUPS",w*.13f,h*.78f,1,rgba(255,211,130));
+ label(gs,"START OR CROSS BACK",w*.13f,h*.85f,1,rgba(235,239,229));
+}
